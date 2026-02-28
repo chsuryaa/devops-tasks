@@ -1,0 +1,29 @@
+Disk space >80% alert 
+
+#!/bin/bash
+
+# -----------------------------
+# Configuration
+# -----------------------------
+THRESHOLD=80
+CHAT_URL="https://hooks.slack.com/services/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"
+
+# -----------------------------
+# Check Disk Usage
+# -----------------------------
+USAGE=$(df -h / | awk 'NR==2 {print $5}' | sed 's/%//')
+
+echo "Current Disk Usage: $USAGE%"
+
+# -----------------------------
+# Compare with Threshold
+# -----------------------------
+if [ "$USAGE" -ge "$THRESHOLD" ]; then
+
+    MESSAGE="⚠️ ALERT: Disk usage is ${USAGE}% on $(hostname)"
+
+    curl -X POST -H "Content-Type: application/json" \
+    -d "{\"text\":\"$MESSAGE\"}" \
+    $CHAT_URL
+
+fi

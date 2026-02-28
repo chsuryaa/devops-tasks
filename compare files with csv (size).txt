@@ -1,0 +1,33 @@
+compare files with csv but the output should have name, status and size of the file
+
+#!/bin/bash
+
+BUCKET="surya-random-images-bucket"
+FOLDER="images"
+INPUT_FILE="input.csv"
+OUTPUT_FILE="output.csv"
+
+# Get S3 file list (with size and full filename)
+aws s3 ls s3://$BUCKET/$FOLDER/ > s3raw.txt
+
+echo "Image_Name,Status,Size(Bytes)" > $OUTPUT_FILE
+
+while read -r IMAGE
+do
+    IMAGE=$(echo "$IMAGE" | xargs)
+
+    # Search exact filename in S3 list
+    MATCH=$(grep -F "$IMAGE" s3raw.txt)
+
+    if [ -n "$MATCH" ]
+    then
+        # Extract size (3rd column)
+        SIZE=$(echo "$MATCH" | awk '{print $3}')
+        echo "$IMAGE,Present,$SIZE" >> $OUTPUT_FILE
+    else
+        echo "$IMAGE,Not Present,0" >> $OUTPUT_FILE
+    fi
+
+done < "$INPUT_FILE"
+
+echo "Completed Successfully"

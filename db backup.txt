@@ -1,0 +1,35 @@
+db backup
+
+#!/bin/bash
+
+# -----------------------------
+# Database Configuration
+# -----------------------------
+DB_USER="surya_user"
+DB_PASS="Surya@123"
+
+DB1="surya_db"
+DB2="surya_db1"
+
+FOLDER1="/backup/surya_db"
+FOLDER2="/backup/surya_db1"
+
+DATE=$(date +%F)
+
+# -----------------------------
+# Create Folders if Not Exists
+# -----------------------------
+mkdir -p $FOLDER1
+mkdir -p $FOLDER2
+
+# -----------------------------
+# Backup Database 1
+# -----------------------------
+mysqldump -u $DB_USER -p$DB_PASS $DB1 > $FOLDER1/${DB1}_backup_$DATE.sql
+
+# -----------------------------
+# Backup Database 2
+# -----------------------------
+mysqldump -u $DB_USER -p$DB_PASS $DB2 > $FOLDER2/${DB2}_backup_$DATE.sql
+
+echo "Both database backups completed successfully on $DATE"

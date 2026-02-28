@@ -1,0 +1,30 @@
+compare files with csv but the output should have name and status of the file.
+
+
+#!/bin/bash
+
+BUCKET="surya-random-images-bucket"
+FOLDER="images"
+INPUT_FILE="input.csv"
+OUTPUT_FILE="output.csv"
+
+# Get full filenames correctly
+aws s3 ls s3://$BUCKET/$FOLDER/ \
+| awk '{print substr($0, index($0,$4))}' > s3files.txt
+
+echo "Image_Name,Status" > $OUTPUT_FILE
+
+while read -r IMAGE
+do
+    IMAGE=$(echo "$IMAGE" | xargs)
+
+    if grep -Fxq "$IMAGE" s3files.txt
+    then
+        echo "$IMAGE,Present" >> $OUTPUT_FILE
+    else
+        echo "$IMAGE,Not Present" >> $OUTPUT_FILE
+    fi
+
+done < "$INPUT_FILE"
+
+echo "Completed Successfully"

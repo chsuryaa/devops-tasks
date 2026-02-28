@@ -1,0 +1,78 @@
+csv file to database table
+
+
+
+
+
+
+#!/bin/bash
+
+# -----------------------------
+# Database Configuration
+# -----------------------------
+DB_USER="surya_user"
+DB_PASS="Surya@123"
+DB_NAME="surya_db"
+TABLE_NAME="teachers"
+
+# CSV file name
+CSV_FILE="output.csv"
+
+echo "Importing CSV into MySQL table..."
+
+# Skip header and insert data
+tail -n +2 $CSV_FILE | while IFS=',' read -r col1 col2 col3
+do
+    mysql -u$DB_USER -p$DB_PASS -D $DB_NAME \
+    -e "INSERT INTO $TABLE_NAME VALUES ('$col1','$col2','$col3');"
+done
+
+echo "CSV data imported successfully!"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#!/bin/bash
+
+# Database details
+DB_USER="root"
+DB_PASS="yourpassword"
+DB_NAME="yourdatabase"
+TABLE_NAME="yourtable"
+
+# CSV file path
+CSV_FILE="/path/to/your/file.csv"
+
+# Import CSV into MySQL table
+mysql -u$DB_USER -p$DB_PASS -D $DB_NAME -e "
+LOAD DATA LOCAL INFILE '$CSV_FILE'
+INTO TABLE $TABLE_NAME
+FIELDS TERMINATED BY ','
+ENCLOSED BY '\"'
+LINES TERMINATED BY '\n'
+IGNORE 1 ROWS;
+"
+
+echo "CSV imported successfully into $TABLE_NAME"
+
+mariadb -u surya_user -p

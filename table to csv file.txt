@@ -1,0 +1,27 @@
+table to csv file
+
+
+
+#!/bin/bash
+
+# -----------------------------
+# Database Configuration
+# -----------------------------
+DB_USER="surya_user"
+DB_PASS="Surya@123"
+DB_NAME="surya_db"
+TABLE_NAME="students"
+
+# Output CSV file name
+OUTPUT_FILE="table_to_csv_output.csv"
+
+echo "Exporting table to CSV..."
+
+# MySQL command to export table as CSV
+mysql -u$DB_USER -p$DB_PASS -D $DB_NAME \
+-e "SELECT * FROM $TABLE_NAME;" \
+--batch --silent \
+| sed 's/\t/,/g' > $OUTPUT_FILE
+
+echo "Table exported successfully to $OUTPUT_FILE"
+~
