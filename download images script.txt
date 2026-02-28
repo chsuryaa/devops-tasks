@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# Bucket name
+BUCKET_NAME="surya-random-images-bucket"
+
+# Folder inside S3
+FOLDER_NAME="images"
+
+# Local folder to store downloaded images
+DESTINATION="./downloaded-images"
+
+# Create local folder if not exists
+mkdir -p $DESTINATION
+
+# Download all images from S3 folder
+aws s3 sync s3://$BUCKET_NAME/$FOLDER_NAME $DESTINATION
+
+echo "All images downloaded successfully!"
