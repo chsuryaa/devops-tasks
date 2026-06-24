@@ -6,7 +6,7 @@ Disk space >80% alert
 # Configuration
 # -----------------------------
 THRESHOLD=80
-CHAT_URL="https://hooks.slack.com/services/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"
+CHAT_URL=""
 
 # -----------------------------
 # Check Disk Usage
